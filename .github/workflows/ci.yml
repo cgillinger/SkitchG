@@ -29,3 +29,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python tests/test_smoke.py
+
+      - name: Run portal test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tests/test_portal.py
