@@ -134,7 +134,8 @@ skitchg-screenshot         # take a screenshot (same as: skitchg --capture)
 
 On Wayland the screen is read through Spectacle, `grim` or
 `gnome-screenshot` (whichever is installed); on X11 Qt grabs it directly.
-On other desktops than KDE, bind `skitchg-screenshot` to a key in your
+On GNOME (Ubuntu) Wayland the system screenshot dialog is used instead,
+through the XDG desktop portal. On other desktops than KDE, bind `skitchg-screenshot` to a key in your
 desktop's shortcut settings.
 
 ### Screenshots

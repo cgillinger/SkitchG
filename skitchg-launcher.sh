@@ -10,7 +10,7 @@ VENV="$DIR/.venv"
 PY="$VENV/bin/python"
 
 venv_ok() {
-    [ -x "$PY" ] && "$PY" -c "import PySide6" >/dev/null 2>&1
+    [ -x "$PY" ] && "$PY" -c "import PySide6, jeepney" >/dev/null 2>&1
 }
 
 if ! venv_ok; then

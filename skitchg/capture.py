@@ -10,6 +10,7 @@ from PySide6.QtCore import QPointF, QRect, QSettings, QStandardPaths, Qt
 from PySide6.QtGui import QColor, QCursor, QGuiApplication, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QMessageBox
 
+from .portal import PortalScreenshot, use_portal
 from .snip import SnipSession
 
 # Platforms where Qt can read the screen contents itself.
@@ -139,6 +140,27 @@ def new_screenshot_path():
     return os.path.join(screenshots_dir(), f"Screenshot_{stamp}.png")
 
 
+def _capture_with_portal(on_done):
+    """Let the system dialog do both the grab and the region selection."""
+    global _active_session
+    request = PortalScreenshot()
+
+    def on_finished(image, ok):
+        global _active_session
+        _active_session = None
+        request.deleteLater()
+        if not ok:
+            QMessageBox.critical(None, "SkitchG",
+                                 "The system screenshot dialog returned no image.")
+        on_done(image, ok)
+
+    request.finished.connect(on_finished)
+    if not request.start():
+        return False
+    _active_session = request
+    return True
+
+
 def capture_region(on_done):
     """Grab the screens and let the user pick a region.
 
@@ -148,6 +170,9 @@ def capture_region(on_done):
     """
     global _active_session
     if _active_session is not None:
+        return
+
+    if use_portal() and _capture_with_portal(on_done):
         return
 
     screens = grab_screens()
